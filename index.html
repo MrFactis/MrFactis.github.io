@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <title>Реестр персонажей</title>
+    <meta
+      name="claude:search"
+      content="Реестр авторских персонажей: карточки крутятся бесконечным цилиндром на фоне галактики в духе NGC 2775. Вокруг активной карточки парят возраст, родители и атрибут."
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="extras.css" />
+    <link rel="stylesheet" href="intro.css" />
+    <link rel="stylesheet" href="views.css" />
+  </head>
+  <body>
+    <div id="intro" role="dialog" aria-label="Вход в реестр" tabindex="-1">
+      <canvas></canvas>
+      <p id="intro-line" aria-live="polite"></p>
+      <div id="intro-end">
+        <p id="intro-sub">Реестр персонажей</p>
+        <hr />
+        <div id="enter">
+          <button id="enter-music">♪ Войти с музыкой</button
+          ><button id="enter-quiet">Войти в тишине</button>
+        </div>
+      </div>
+    </div>
+    <!-- Фон -->
+    <div id="sky"></div>
+    <div id="aura"></div>
+
+    <h1>Реестр персонажей</h1>
+    <div class="top">
+      <button id="open">✦ Спектры</button>
+      <button id="all">▦ Все карточки</button>
+      <button id="family">❖ Древо семьи</button>
+    </div>
+
+    <!-- Орбиты, карточки, имя и факты -->
+    <div id="scene">
+      <div id="orbits" aria-hidden="true">
+        <i style="--s: 0.95; --t: 40s"></i><i style="--s: 1.2; --t: 70s"></i
+        ><i style="--s: 1.5; --t: 110s"></i>
+      </div>
+      <div id="stage" tabindex="0" aria-label="Карточки, листай в сторону"></div>
+      <h2 id="name" aria-live="polite"></h2>
+      <p id="alias"></p>
+      <div id="facts"></div>
+    </div>
+
+    <!-- Навигация -->
+    <nav id="dots" aria-label="Все персонажи"></nav>
+    <footer>
+      <button id="prev" aria-label="Предыдущий">‹</button>
+      <span id="count"></span>
+      <button id="next" aria-label="Следующий">›</button>
+      <button id="random">✧ Случайный</button>
+      <button id="expand" aria-label="Карточка во весь экран">⤢</button>
+      <button id="sound" aria-pressed="false" aria-label="Музыка">♪</button>
+    </footer>
+    <div id="mixer" hidden></div>
+    <p id="sound-note" aria-live="polite"></p>
+
+    <!-- Окна -->
+    <dialog id="drawer" aria-label="Спектры">
+      <header>Спектры<button data-close aria-label="Закрыть">×</button></header>
+      <div id="specs"></div>
+    </dialog>
+    <dialog id="grid" class="full" aria-label="Все карточки">
+      <header>
+        Все карточки<span id="total"></span><button data-close aria-label="Закрыть">×</button>
+      </header>
+      <div class="tools">
+        <input
+          id="search"
+          type="search"
+          placeholder="Найти по имени"
+          aria-label="Найти по имени"
+        /><select id="sort" aria-label="Порядок">
+          <option value="order">По важности</option>
+          <option value="name">По имени</option>
+          <option value="age">По возрасту</option>
+        </select>
+      </div>
+      <div id="chips" class="tools"></div>
+      <div id="tiles"></div>
+      <aside id="peek" hidden></aside>
+    </dialog>
+    <dialog id="tree" class="full" aria-label="Древо семьи">
+      <header>Древо семьи<button data-close aria-label="Закрыть">×</button></header>
+      <p class="hint">Тяни, чтобы двигать. Колесо мыши или щипок меняют масштаб. Нажми на героя.</p>
+      <div id="board"><div id="world"></div></div>
+      <div id="zoomer">
+        <button data-z="in" aria-label="Приблизить">+</button
+        ><button data-z="out" aria-label="Отдалить">−</button
+        ><button data-z="fit">Всё древо</button>
+      </div>
+      <aside id="about" hidden></aside>
+    </dialog>
+    <dialog id="zoom" aria-label="Карточка крупно" data-close>
+      <img id="big" alt="" data-close />
+    </dialog>
+
+    <script src="characters.js"></script>
+    <script src="effects.js"></script>
+    <script src="fx.js"></script>
+    <script src="extras.js"></script>
+    <script src="sound.js"></script>
+    <script src="intro.js"></script>
+    <script src="app.js"></script>
+    <script src="views.js"></script>
+  </body>
+</html>
